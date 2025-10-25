@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Promociones | Tecno Galería</title>
+  <link rel="stylesheet" href="estiloscolores.css?v=5">
+</head>
+<body>
+<header class="site-header">
+  <div class="brand-bar">TG · Tecno <strong>Galería</strong></div>
+  <nav class="primary" aria-label="Principal">
+    <a href="index.html">Inicio</a>
+    <a href="nosotros.html">Nosotros</a>
+    <a href="productos.html">Productos</a>
+    <a href="ubicacion.html">Ubicación</a>
+    <a href="promociones.html">Promociones</a>
+  </nav>
+</header>
+<main class="container">
+  <h1>Promociones vigentes</h1>
+  <p>Elegí tus accesorios o servicios y mirá cuánto ahorrás.</p>
+
+  <section class="card">
+    <h2>Armá tu compra</h2>
+    <form id="promoForm">
+      <label for="producto">Producto o servicio</label>
+      <select id="producto" name="producto" required>
+        <option value="" selected disabled>Elegí un producto o servicio…</option>
+      </select>
+
+      <label for="cantidad">Cantidad</label>
+      <input type="number" id="cantidad" name="cantidad" min="1" value="1" required>
+
+      <button class="btn" id="agregarBtn" disabled>Agregar al carrito</button>
+
+      <div class="table-wrap" role="region" aria-label="Tabla de carrito">
+        <table id="tablaCarrito">
+          <thead>
+            <tr>
+              <th>Producto/Servicio</th>
+              <th>Precio unit.</th>
+              <th style="width:130px">Cantidad</th>
+              <th class="right">Subtotal línea</th>
+              <th class="right">Quitar</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <div id="estadoVacio" class="muted" style="margin-top:.5rem;">Todavía no agregaste nada.</div>
+      </div>
+    </form>
+  </section>
+
+  <section class="card" style="margin-top:1rem;">
+    <h2>Elegí una promoción</h2>
+    <fieldset class="promo-box">
+      <legend>Promos disponibles</legend>
+      <label><input type="radio" name="promo" value="50segundo" checked> Llevá 2 y 50% en el segundo</label><br>
+      <label><input type="radio" name="promo" value="3x2"> 3x2 en seleccionados</label><br>
+      <label><input type="radio" name="promo" value="10umbral"> 10% desde $30.000</label><br>
+      <label><input type="radio" name="promo" value="ninguna"> Sin promoción</label>
+    </fieldset>
+
+    <div class="totales" aria-live="polite" aria-atomic="true" style="margin-top:.5rem;">
+      <div class="row"><span>Subtotal</span> <strong id="subtotal">$0</strong></div>
+      <div class="row"><span>Descuento</span> <strong id="descuento">− $0</strong></div>
+      <div class="row"><span>Total</span> <strong id="total">$0</strong></div>
+      <p id="detallePromo" class="muted"></p>
+      <div id="liveRegion" class="sr-only" role="status" aria-live="assertive"></div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <p>© 2025 Tecno Galería — Accesorios para celular y notebook · Servicio técnico rápido</p>
+  </div>
+</footer>
+<script src="promociones.js"></script>
+</body>
+</html>
